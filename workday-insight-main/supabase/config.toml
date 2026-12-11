@@ -20,3 +20,12 @@ verify_jwt = false
 
 [functions.list-screenshots]
 verify_jwt = false
+
+[functions.email-reports]
+verify_jwt = false
+
+[functions.contact-enquiry]
+verify_jwt = false
+
+[functions.send-password-reset]
+verify_jwt = false

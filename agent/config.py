@@ -5,8 +5,8 @@ Update SUPABASE_URL and SUPABASE_KEY before deployment.
 """
 
 # Supabase connection
-SUPABASE_URL = "https://ukjmnmhdhptnokrrqter.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVram1ubWhkaHB0bm9rcnJxdGVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwMDMyNzQsImV4cCI6MjA4OTU3OTI3NH0.a44bREybDOlbFqLpeahKtN4Hh3sFxFrBYmAdniSc5jE"
+SUPABASE_URL = "https://wqyivpbsqlamyulboila.supabase.co"
+SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndxeWl2cGJzcWxhbXl1bGJvaWxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5Njc4OTUsImV4cCI6MjExMjU0Mzg5NX0.dMYSstcm6p6WJHbZHD1bwMubxT8hVIPsDZCy2MTU264"
 
 # Test mode — set to True to run without Supabase (uses local mock storage)
 TEST_MODE = False
