@@ -15,7 +15,14 @@ export function useSettings() {
       const { data, error } = await supabase.from("app_settings").select("*");
       if (error) throw error;
       const map: Record<string, string> = {};
-      (data ?? []).forEach((s) => (map[s.key] = s.value));
+      // Globals (company_id IS NULL) first, then this company's rows, so a
+      // company-specific value always wins when both exist for the same key
+      // (e.g. agent_api_key: a global legacy row AND the company's own row —
+      // showing the global one gives agents a key agent-api rejects with 403).
+      const rows = [...(data ?? [])].sort(
+        (a, b) => Number(a.company_id !== null) - Number(b.company_id !== null),
+      );
+      rows.forEach((s) => (map[s.key] = s.value));
       return map;
     },
     enabled: !!companyId,

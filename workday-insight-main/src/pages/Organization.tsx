@@ -17,7 +17,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "@/hooks/use-toast";
 import { EmployeeCombobox } from "@/components/EmployeeCombobox";
-import { UserPlus, Pencil, Trash2, Users, AlertTriangle, TrendingUp, Eye, Plus, Building2, Network, List, ChevronLeft, ChevronRight } from "lucide-react";
+import { UserPlus, Pencil, Trash2, Users, AlertTriangle, TrendingUp, Eye, Plus, Building2, Network, List, ChevronLeft, ChevronRight, Copy } from "lucide-react";
+
+const copyUserId = async (name: string, userId: string) => {
+  try {
+    await navigator.clipboard.writeText(userId);
+    toast({ title: "User ID copied", description: `${name}: ${userId}` });
+  } catch {
+    toast({ title: `${name}'s User ID`, description: userId });
+  }
+};
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { OrganizationTree } from "@/components/organization/OrganizationTree";
 import { cn } from "@/lib/utils";
@@ -601,6 +610,9 @@ const Organization = () => {
                             <Button variant="ghost" size="icon" className="h-9 w-9" title="View details" onClick={() => navigate(`/employees/${emp.user_id}`)}>
                               <Eye className="h-4 w-4" />
                             </Button>
+                            <Button variant="ghost" size="icon" className="h-9 w-9" title="Copy User ID" onClick={() => copyUserId(emp.full_name, emp.user_id)}>
+                              <Copy className="h-4 w-4" />
+                            </Button>
                             <Button variant="ghost" size="icon" className="h-9 w-9" title="Edit" onClick={() => openEdit(emp)}>
                               <Pencil className="h-4 w-4" />
                             </Button>
@@ -657,6 +669,9 @@ const Organization = () => {
                               <div className="flex items-center gap-1">
                                 <Button variant="ghost" size="icon" className="h-8 w-8" title="View details" onClick={() => navigate(`/employees/${emp.user_id}`)}>
                                   <Eye className="h-3.5 w-3.5" />
+                                </Button>
+                                <Button variant="ghost" size="icon" className="h-8 w-8" title="Copy User ID" onClick={() => copyUserId(emp.full_name, emp.user_id)}>
+                                  <Copy className="h-3.5 w-3.5" />
                                 </Button>
                                 <Button variant="ghost" size="icon" className="h-8 w-8" title="Edit" onClick={() => openEdit(emp)}>
                                   <Pencil className="h-3.5 w-3.5" />
