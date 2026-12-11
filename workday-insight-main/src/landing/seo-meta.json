@@ -1,0 +1,61 @@
+{
+  "origin": "https://punchlog.space",
+  "routes": {
+    "/": {
+      "title": "PunchLog | Automated Employee Productivity & Attendance Tracking",
+      "description": "PunchLog automatically tracks your team's productivity — attendance, app activity and effective hours — turned into live dashboards and payroll-ready reports. No punch machines, no honour system, no manual timesheets."
+    },
+    "/features": {
+      "title": "PunchLog Features | Live Monitoring, Reports & Screenshot Evidence",
+      "description": "Explore PunchLog's features: real-time employee status monitoring grouped by department, payroll-ready attendance reports with one-click CSV export, and audit-grade screenshot evidence with retention you control."
+    },
+    "/why-choose-us": {
+      "title": "Why Choose PunchLog | 30-Minute Rollout & Guaranteed Support",
+      "description": "From signup to your first live dashboard in 30 minutes, with a guaranteed 24-hour support response from real humans. See why teams pick PunchLog for automated attendance and employee monitoring."
+    },
+    "/about-us": {
+      "title": "About PunchLog | Automated Attendance & Productivity Tracking",
+      "description": "PunchLog exists to replace punch machines, honour-system timesheets and after-the-fact spreadsheets with attendance and productivity data that records itself — automatically, and in a way employees can't work around."
+    },
+    "/pricing": {
+      "title": "PunchLog Pricing | Simple Per-Employee Plans",
+      "description": "Pay only for the people you track. Choose Launch, Grow or Peak — no setup fees, volume discounts for larger teams, same-day tailored quote."
+    },
+    "/faq": {
+      "title": "PunchLog FAQ | Employee Monitoring Questions, Answered",
+      "description": "Answers to common questions about PunchLog: performance impact, tamper protection, offline tracking, break and idle handling, deployment across your team, data isolation and screenshot retention."
+    },
+    "/contact": {
+      "title": "Contact PunchLog | Book a Demo or Get a Quote",
+      "description": "Tell us a little about your company and team size and we'll get back to you within one business day. Book a live PunchLog demo or request a per-employee pricing quote."
+    },
+    "/terms": {
+      "title": "Terms of Service | PunchLog",
+      "description": "The terms that govern access to and use of PunchLog's attendance and productivity tracking platform."
+    },
+    "/privacy": {
+      "title": "Privacy Policy | PunchLog",
+      "description": "How PunchLog collects, stores and protects account, attendance and activity data for admins and tracked employees."
+    },
+    "/industries": {
+      "title": "PunchLog by Industry | IT, BPO, Agencies & More",
+      "description": "See how PunchLog adapts to every desk-based industry — IT & software, BPO & call centers, agencies & consulting, accounting & finance, legal, and virtual assistant services."
+    },
+    "/blog": {
+      "title": "PunchLog Blog | Employee Productivity & Tracking Guides",
+      "description": "Practical guides on employee productivity, employee tracking and employee activity — how to measure it, what to track, and how to avoid common mistakes."
+    },
+    "/blog/how-to-measure-employee-productivity": {
+      "title": "How to Measure Employee Productivity: The Complete Guide",
+      "description": "A practical guide to measuring employee productivity — proven methods, key metrics, and how automated employee activity tracking makes it effortless."
+    },
+    "/blog/is-employee-monitoring-legal": {
+      "title": "Is Employee Monitoring Legal? A Complete Guide",
+      "description": "Is employee monitoring legal? A clear breakdown of what employers can track, notice and consent requirements, and how to monitor compliantly without eroding trust."
+    },
+    "/blog/time-theft-at-work": {
+      "title": "Time Theft at Work: How to Detect and Prevent It",
+      "description": "Time theft costs businesses real money every year. Learn the most common forms — buddy punching, idle time, fake activity — and how to detect and prevent them."
+    }
+  }
+}

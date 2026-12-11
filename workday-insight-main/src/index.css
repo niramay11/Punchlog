@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Trust Indigo + Slate (Light) — matches the marketing landing palette ── */
+  :root {
+    --background: 228 56% 98%;          /* slate-50 pulled toward indigo — cards pop against it */
+    --foreground: 222 47% 11%;          /* slate-900 (ink) */
+
+    --card: 0 0% 100%;                  /* white */
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 243 75% 59%;             /* indigo-600 #4F46E5 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;           /* slate-100 */
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;               /* slate-100 */
+    --muted-foreground: 215 16% 47%;    /* slate-500 */
+
+    --accent: 226 100% 97%;             /* indigo-50 — brand-tinted hover/focus */
+    --accent-foreground: 244 55% 41%;   /* indigo-700 */
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 228 45% 90%;              /* slate-200 with an indigo cast */
+    --input: 228 45% 90%;
+    --ring: 243 75% 59%;                /* indigo-600 */
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;             /* white */
+    --sidebar-foreground: 222 47% 11%;           /* slate-900 */
+    --sidebar-primary: 243 75% 59%;              /* indigo-600 */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 226 100% 97%;              /* indigo-50 #EEF2FF — active/hover pill */
+    --sidebar-accent-foreground: 243 75% 59%;    /* indigo-600 */
+    --sidebar-border: 214 32% 91%;               /* slate-200 */
+    --sidebar-ring: 243 75% 59%;
+    --sidebar-muted: 215 16% 47%;                /* slate-500 */
+
+    --chart-main: 213 68% 50%;                   /* report-chart blue — distinct from the indigo brand accent so charts don't all read as one color */
+  }
+
+  /* ── Midnight Indigo (Dark) — brand-aligned dark variant ── */
+  .dark {
+    --background: 260 30% 6%;
+    --foreground: 260 10% 92%;
+
+    --card: 260 28% 10%;
+    --card-foreground: 260 10% 92%;
+
+    --popover: 260 28% 10%;
+    --popover-foreground: 260 10% 92%;
+
+    --primary: 243 75% 62%;             /* indigo */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 260 25% 16%;
+    --secondary-foreground: 260 10% 92%;
+
+    --muted: 260 25% 16%;
+    --muted-foreground: 260 10% 55%;
+
+    --accent: 260 25% 16%;              /* subtle hover/focus */
+    --accent-foreground: 260 10% 92%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 260 25% 16%;
+    --input: 260 25% 16%;
+    --ring: 243 75% 62%;
+
+    --sidebar-background: 260 30% 6%;
+    --sidebar-foreground: 260 10% 92%;
+    --sidebar-primary: 243 75% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 260 28% 13%;
+    --sidebar-accent-foreground: 260 10% 92%;
+    --sidebar-border: 260 25% 14%;
+    --sidebar-ring: 243 75% 62%;
+    --sidebar-muted: 260 10% 50%;
+
+    --chart-main: 213 77% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}

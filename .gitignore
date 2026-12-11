@@ -1,0 +1,45 @@
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Agent build artifacts
+agent/dist/
+agent/build/
+agent/__pycache__/
+agent/**/__pycache__/
+*.pyc
+*.pyo
+*.spec
+
+# Agent release binaries (upload these to GitHub Releases / storage instead)
+agent/releases/
+punchlog-frontend-build.zip
+
+# Supabase CLI local state (linked project, pooler URL)
+supabase/.temp/
+
+# Credentials (NEVER commit)
+agent_credentials.json
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+
+# Claude Code
+.claude/
+CLAUDE.md
+TESTING.md
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

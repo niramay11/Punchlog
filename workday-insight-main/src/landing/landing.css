@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/**
+ * Self-contained styles for the marketing landing page.
+ *
+ * The admin app ships a dark-by-default theme driven by CSS variables on the
+ * `.dark` class. The landing page must stay LIGHT regardless of that toggle, so
+ * everything here is scoped under `.landing-root` and uses explicit colours
+ * (via Tailwind utilities in the components) rather than the app's theme tokens.
+ *
+ * `.landing-root` paints its own opaque light background so the app's dark
+ * <body> never shows through, and resets a couple of inherited base styles.
+ */
+
+.landing-root {
+  /* Brand palette — Trust Indigo + Slate. Kept as locals in case the landing
+     is extracted later and wants its own token layer. */
+  --lp-indigo: 79 70 229; /* indigo-600  #4F46E5 */
+  --lp-indigo-strong: 67 56 202; /* indigo-700 */
+  --lp-ink: 15 23 42; /* slate-900 */
+
+  background-color: #ffffff;
+  color: rgb(var(--lp-ink));
+  font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Use Manrope for headings too — overrides the app's global Plus Jakarta Sans
+   heading rule, scoped to the landing page only. Tracking is left to the
+   per-heading Tailwind utilities (e.g. tracking-tight). */
+.landing-root :is(h1, h2, h3, h4, h5, h6) {
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+}
+
+/* Smooth-scroll for the in-page anchor nav. */
+.landing-root {
+  scroll-behavior: smooth;
+}
+
+/* Standalone section pages (/features, /pricing, …): each section's large
+   py-20/py-28 top padding is sized for stacking on the one-page landing; on a
+   standalone page it lands directly under the navbar clearance (main pt-16)
+   and reads as a huge gap. Trim just the first section's top padding. */
+.lp-section-page > section:first-child {
+  padding-top: 2.5rem;
+}
+
+/* Subtle dotted grid used behind the hero. */
+.lp-grid-bg {
+  background-image: radial-gradient(rgba(79, 70, 229, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Soft violet radial glow blob — SocialProof's dark testimonial background. */
+.lp-glow {
+  background: radial-gradient(
+    circle at center,
+    rgba(139, 92, 246, 0.35) 0%,
+    rgba(139, 92, 246, 0) 70%
+  );
+}
+
+/* Indigo → violet text gradient for hero emphasis. */
+.lp-gradient-text {
+  background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Reveal-on-scroll. Elements start hidden and animate in when `.is-visible`
+   is added by the IntersectionObserver in useReveal(). */
+.lp-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+.lp-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-root {
+    scroll-behavior: auto;
+  }
+  .lp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Gentle float for the hero mock. */
+@keyframes lp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.lp-float {
+  animation: lp-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-float {
+    animation: none;
+  }
+}
+
+/* Gentle breathing glow for the hero launch-offer callout. */
+@keyframes lp-offer-glow {
+  0%,
+  100% {
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.12);
+  }
+  50% {
+    box-shadow: 0 4px 24px rgba(225, 29, 72, 0.3);
+  }
+}
+.lp-offer-glow {
+  animation: lp-offer-glow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-offer-glow {
+    animation: none;
+  }
+}

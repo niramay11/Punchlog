@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>PunchLog — Product Brochure</title>
+<style>
+  :root{
+    --ink:#191331; --muted:#6b6580; --line:#e7e2f4;
+    --violet:#7c4dff; --violet-deep:#4b2bb5; --violet-700:#5b32c9;
+    --violet-50:#f4f0ff; --violet-100:#ebe4ff;
+    --green:#16a34a; --red:#e11d48;
+  }
+  *{box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  html,body{margin:0;padding:0;}
+  body{ font-family:"Segoe UI","Segoe UI Variable",system-ui,-apple-system,Arial,sans-serif;
+    color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased; }
+  @page{ size:A4; margin:0; }
+  .page{ position:relative; width:210mm; height:297mm; padding:15mm; page-break-after:always; overflow:hidden; background:#fff; }
+  .page:last-child{ page-break-after:auto; }
+
+  h1,h2,h3,h4{margin:0; font-weight:700; letter-spacing:-.01em;}
+  .eyebrow{ font-size:10pt; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--violet); }
+  .sec-head{ margin-bottom:14px; }
+  .sec-head h2{ font-size:20pt; margin-top:5px; }
+  .page-tag{ position:absolute; top:15mm; right:15mm; font-size:8.5pt; color:var(--muted); font-weight:600; letter-spacing:.03em; }
+
+  .icon-circle{ width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .icon-circle svg{ width:18px; height:18px; }
+
+  /* logo */
+  .logo{ display:flex; align-items:center; gap:9px; }
+  .logo .mark{ width:38px; height:38px; object-fit:contain; display:block; }
+  .logo .name{ font-size:17pt; font-weight:800; letter-spacing:-.02em; }
+  .logo.light .name{ color:#fff; }
+
+  /* ---------- COVER ---------- */
+  .cover{ padding:0; color:#fff;
+    background:radial-gradient(1200px 520px at 80% -10%, #9a64ff 0%, rgba(154,100,255,0) 60%),
+               linear-gradient(150deg,#3a1d8a 0%, #5b32c9 48%, #7c4dff 100%); }
+  .cover-inner{ padding:15mm 15mm 0; display:flex; flex-direction:column; height:297mm; }
+  .cover .eyebrow{ color:#d9c9ff; }
+  .cover h1{ font-size:40pt; line-height:1.05; margin:14px 0 0; text-transform:uppercase; }
+  .cover h1 .accent{ color:#e9ddff; }
+  .cover .sub{ color:#e6dcfb; font-size:11.5pt; max-width:155mm; margin-top:13px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .chip{ background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.30); border-radius:999px; padding:6px 13px; font-size:9.5pt; font-weight:600; color:#fff; }
+  .proof{ display:flex; align-items:center; gap:13px; margin-top:18px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.30); border-radius:13px; padding:12px 16px; max-width:160mm; }
+  .proof-live{ display:inline-flex; align-items:center; gap:7px; font-size:8.5pt; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#dcffe9; background:rgba(34,197,94,.22); border:1px solid rgba(134,239,172,.55); border-radius:999px; padding:4px 11px; white-space:nowrap; }
+  .proof-pulse{ width:8px; height:8px; border-radius:50%; background:#4ade80; }
+  .proof-txt{ font-size:10.5pt; color:#f1ebff; line-height:1.4; }
+  .proof-txt b{ color:#fff; font-weight:800; }
+  .hero-wrap{ margin-top:auto; padding-top:22px; }
+  .hero-shot{ width:100%; border-radius:14px 14px 0 0; box-shadow:0 -10px 60px rgba(0,0,0,.30); border:1px solid rgba(255,255,255,.28); border-bottom:none; display:block; }
+  .cover-foot{ position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:11px 15mm; background:rgba(20,9,46,.40); color:#efe9ff; font-size:10pt; font-weight:600; }
+  .cover-foot a{ color:#fff; text-decoration:none; }
+
+  /* ---------- problem / solution ---------- */
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .panel{ border:1px solid var(--line); border-radius:14px; padding:16px 17px; }
+  .panel.bad{ background:#fff6f7; border-color:#f6d6dd; }
+  .panel.good{ background:var(--violet-50); border-color:var(--violet-100); }
+  .panel h3{ font-size:13pt; margin-bottom:11px; }
+  .panel.bad h3{ color:var(--red); }
+  .panel.good h3{ color:var(--violet-deep); }
+  .pt{ display:flex; gap:9px; margin:10px 0; font-size:10.5pt; align-items:flex-start; }
+  .pt svg{ width:18px; height:18px; flex-shrink:0; margin-top:1px; }
+
+  /* ---------- steps ---------- */
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .step{ position:relative; border:1px solid var(--violet-100); border-radius:16px; padding:16px 14px 15px; background:linear-gradient(180deg,#ffffff,#f7f3ff); box-shadow:0 6px 18px rgba(75,43,181,.07); overflow:hidden; }
+  .step .s-num{ position:absolute; top:4px; right:13px; font-size:30pt; font-weight:800; color:#efe9ff; line-height:1; letter-spacing:-.02em; }
+  .step .s-ic{ position:relative; z-index:1; width:42px; height:42px; border-radius:12px; background:linear-gradient(140deg,#8b5cf6,#5b32c9); display:flex; align-items:center; justify-content:center; margin-bottom:12px; box-shadow:0 6px 14px rgba(91,50,201,.32); }
+  .step .s-ic svg{ width:21px; height:21px; stroke:#fff; }
+  .step h4{ position:relative; z-index:1; font-size:11pt; margin-bottom:5px; }
+  .step p{ position:relative; z-index:1; margin:0; font-size:9pt; color:var(--muted); }
+
+  /* ---------- why-switch band ---------- */
+  .band{ margin-top:18px; border-radius:16px; padding:19px 20px; color:#fff; background:linear-gradient(135deg,#4b2bb5,#7c4dff); }
+  .band h3{ font-size:14pt; margin-bottom:14px; }
+  .why{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px 24px; }
+  .why .w{ display:flex; gap:12px; align-items:flex-start; }
+  .why .icon-circle{ background:rgba(255,255,255,.18); }
+  .why .icon-circle svg{ stroke:#fff; }
+  .why .wt{ font-weight:700; font-size:10.8pt; }
+  .why .wd{ font-size:9.4pt; color:#e3d9fb; margin-top:2px; }
+
+  /* ---------- showcase rows (side-by-side) ---------- */
+  .show2{ display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:center; margin-bottom:16px; }
+  .show2 .eyebrow{ font-size:9.5pt; }
+  .show2 h3{ font-size:15pt; margin:5px 0 7px; }
+  .show2 p{ margin:0 0 10px; color:var(--muted); font-size:10pt; }
+  .show2 img{ width:100%; border-radius:12px; border:1px solid var(--line); box-shadow:0 12px 30px rgba(75,43,181,.16); display:block; }
+  .show2.rev .txt{ order:2; } .show2.rev .media{ order:1; }
+  .bul{ list-style:none; padding:0; margin:0; }
+  .bul li{ font-size:9.6pt; padding-left:21px; position:relative; margin:5px 0; }
+  .bul li::before{ content:""; position:absolute; left:0; top:2px; width:14px; height:14px; border-radius:50%; background:var(--violet-100);
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c4dff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
+    background-size:10px; background-repeat:no-repeat; background-position:center; }
+
+  /* ---------- security ---------- */
+  .sec-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .sc{ border:1px solid var(--violet-100); border-radius:16px; padding:18px 17px; background:linear-gradient(180deg,#ffffff,#f6f2ff); box-shadow:0 6px 18px rgba(75,43,181,.06); }
+  .sc .sc-ic{ width:44px; height:44px; border-radius:13px; background:linear-gradient(140deg,#8b5cf6,#5b32c9); display:flex; align-items:center; justify-content:center; margin-bottom:13px; box-shadow:0 6px 14px rgba(91,50,201,.30); }
+  .sc .sc-ic svg{ width:22px; height:22px; stroke:#fff; }
+  .sc .st{ font-weight:700; font-size:11pt; color:var(--ink); margin-bottom:6px; }
+  .sc .sd{ font-size:9pt; color:#5d5775; line-height:1.5; }
+
+  /* ---------- features ---------- */
+  .feat{ display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+  .f{ border:1px solid var(--line); border-radius:15px; padding:16px 15px; background:linear-gradient(180deg,#ffffff,#faf8ff); box-shadow:0 4px 13px rgba(75,43,181,.05); }
+  .f .f-ic{ width:40px; height:40px; border-radius:12px; background:var(--violet-100); display:flex; align-items:center; justify-content:center; margin-bottom:11px; }
+  .f .f-ic svg{ width:21px; height:21px; stroke:var(--violet-deep); }
+  .f .ft{ font-weight:700; font-size:10.5pt; }
+  .f .fd{ font-size:8.7pt; color:var(--muted); margin-top:5px; line-height:1.48; }
+
+  /* ---------- pricing / cta ---------- */
+  .cta{ border-radius:18px; padding:26px 28px; color:#fff; text-align:center; background:radial-gradient(720px 260px at 50% -30%, #9a64ff 0, rgba(154,100,255,0) 70%), linear-gradient(135deg,#3a1d8a,#7c4dff); }
+  .cta .eyebrow{ color:#d9c9ff; }
+  .cta h3{ font-size:21pt; margin-top:6px; }
+  .cta p{ color:#e9dffb; font-size:11pt; margin:11px auto 0; max-width:150mm; }
+  .price-row{ display:flex; justify-content:center; gap:9px; flex-wrap:wrap; margin-top:16px; }
+  .price-row .chip{ background:rgba(255,255,255,.16); }
+  .contact-box{ margin-top:18px; display:flex; gap:11px; justify-content:center; align-items:center; flex-wrap:wrap; }
+  .btn{ background:#fff; color:var(--violet-deep); font-weight:800; padding:12px 24px; border-radius:999px; font-size:11pt; text-decoration:none; }
+  .btn.ghost{ background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.55); }
+
+  .recap{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:26px; }
+  .rc{ text-align:center; padding:16px 12px; border:1px solid var(--line); border-radius:14px; }
+  .rc .rcn{ font-size:19pt; font-weight:800; color:var(--violet-deep); }
+  .rc .rcl{ font-size:9pt; color:var(--muted); margin-top:3px; }
+
+  /* ---------- roadmap ---------- */
+  .rmap{ position:relative; margin-top:4px; }
+  .rm{ display:flex; gap:16px; padding-bottom:16px; position:relative; }
+  .rm:not(:last-child)::before{ content:""; position:absolute; left:22px; top:48px; bottom:0; width:2px; background:var(--violet-100); }
+  .rm-ic{ width:46px; height:46px; border-radius:13px; flex-shrink:0; display:flex; align-items:center; justify-content:center; position:relative; z-index:1; }
+  .rm-ic svg{ width:22px; height:22px; }
+  .rm.live .rm-ic{ background:linear-gradient(140deg,#8b5cf6,#5b32c9); }
+  .rm.live .rm-ic svg{ stroke:#fff; }
+  .rm.soon .rm-ic{ background:var(--violet-100); }
+  .rm.soon .rm-ic svg{ stroke:var(--violet-deep); }
+  .rm-card{ flex:1; border:1px solid var(--line); border-radius:14px; padding:14px 17px; }
+  .rm.live .rm-card{ background:var(--violet-50); border-color:var(--violet-100); }
+  .rm-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:5px; }
+  .rm-top h3{ font-size:13.5pt; }
+  .pill{ font-size:8.5pt; font-weight:700; padding:4px 12px; border-radius:999px; white-space:nowrap; }
+  .pill.live{ background:#e7f8ee; color:#15803d; }
+  .pill.soon{ background:#fef3e2; color:#b45309; }
+  .rm-card p{ margin:0 0 10px; font-size:9.8pt; color:var(--muted); }
+  .rm-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+  .tag{ font-size:8.4pt; background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 11px; color:#5d5775; }
+  .rmap-note{ margin-top:6px; border-radius:14px; padding:15px 18px; color:#fff; background:linear-gradient(135deg,#4b2bb5,#7c4dff); display:flex; align-items:center; gap:13px; }
+  .rmap-note .nt{ font-weight:700; font-size:11pt; }
+  .rmap-note .nd{ font-size:9.4pt; color:#e3d9fb; margin-top:2px; }
+
+  .foot{ position:absolute; left:15mm; right:15mm; bottom:13mm; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:11px; font-size:9pt; color:var(--muted); }
+  .foot b{ color:var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 — COVER ===================== -->
+<section class="page cover">
+  <div class="cover-inner">
+    <div class="logo light">
+      <img class="mark" src="assets/punchloglogo.png" alt="PunchLog logo" />
+      <span class="name">PunchLog</span>
+    </div>
+    <div style="margin-top:30px;">
+      <div class="eyebrow">Automated attendance &amp; productivity tracking</div>
+      <h1>Not all working<br>hours are real.<br><span class="accent">Now you’ll know.</span></h1>
+      <p class="sub">PunchLog automatically tracks attendance, breaks and activity from a lightweight Windows agent — then turns it into payroll-ready hours and live dashboards. No punch machines, no honour system, no manual timesheets.</p>
+      <div class="chips">
+        <span class="chip">6-layer tamper protection</span>
+        <span class="chip">&lt; 2s event → dashboard</span>
+        <span class="chip">Day, night &amp; cross-midnight shifts</span>
+      </div>
+      <div class="proof">
+        <span class="proof-live"><span class="proof-pulse"></span>Live now</span>
+        <span class="proof-txt"><b>Already in production at MintexTech</b> — 30+ employees tracked every workday.</span>
+      </div>
+    </div>
+    <div class="hero-wrap">
+      <img class="hero-shot" src="assets/punchloghero.png" alt="PunchLog live attendance and monitoring dashboard" />
+    </div>
+  </div>
+  <div class="cover-foot">
+    <span>🌐 <a href="https://punchlog.space">punchlog.space</a></span>
+    <span>Simpler, more affordable &amp; built for Indian teams</span>
+  </div>
+</section>
+
+<!-- ===================== PAGE 2 — WHY / HOW ===================== -->
+<section class="page">
+  <span class="page-tag">PunchLog · Why teams choose it</span>
+  <div class="sec-head"><div class="eyebrow">The problem</div><h2>Manual attendance can’t be trusted</h2></div>
+  <div class="two">
+    <div class="panel bad">
+      <h3>Today, without PunchLog</h3>
+      <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Sign-in sheets &amp; self-reported timesheets are guesswork — and easy to fudge.</span></div>
+      <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Punch machines tell you someone badged in — not whether they actually worked.</span></div>
+      <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Payroll disputes eat hours every month, with no audit trail to settle them.</span></div>
+    </div>
+    <div class="panel good">
+      <h3>With PunchLog — automatically</h3>
+      <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Auto punch-in on logon, auto punch-out on shutdown. Nothing to remember.</span></div>
+      <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Idle, breaks &amp; offline gaps measured separately so paid hours are accurate.</span></div>
+      <div class="pt"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>A defensible, timestamped record for every employee, every shift.</span></div>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:24px;"><div class="eyebrow">How it works</div><h2>Live in under 30 minutes</h2></div>
+  <div class="steps">
+    <div class="step"><span class="s-num">1</span><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></span><h4>Create your company</h4><p>Set shift times, idle threshold and break rules in seconds.</p></div>
+    <div class="step"><span class="s-num">2</span><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><h4>Invite your team</h4><p>Add employees by email; credentials are generated for you.</p></div>
+    <div class="step"><span class="s-num">3</span><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg></span><h4>Deploy the agent</h4><p>Run the pre-configured installer once per Windows PC.</p></div>
+    <div class="step"><span class="s-num">4</span><span class="s-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><h4>Track &amp; report</h4><p>Watch live activity and export payroll-ready hours.</p></div>
+  </div>
+
+  <div class="band">
+    <h3>Why teams choose PunchLog</h3>
+    <div class="why">
+      <div class="w"><span class="icon-circle"><span style="font-size:15pt;font-weight:800;color:#fff;line-height:1;">₹</span></span><div><div class="wt">Up to ~70% cheaper</div><div class="wd">Per-employee pricing billed in INR, with a GST invoice — no dollars, no forex.</div></div></div>
+      <div class="w"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><div class="wt">Local setup &amp; support</div><div class="wd">On-site onboarding and same-day help. Talk to a real person, not a ticket queue.</div></div></div>
+      <div class="w"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><div><div class="wt">Built for Indian shifts</div><div class="wd">Night &amp; cross-midnight shifts, grace and overtime handled automatically.</div></div></div>
+      <div class="w"><span class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><div class="wt">Activity can’t be faked</div><div class="wd">Detects mouse-jigglers and fake-activity tools, so the numbers stay honest.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 3 — IN ACTION ===================== -->
+<section class="page">
+  <span class="page-tag">PunchLog · See it in action</span>
+  <div class="sec-head"><div class="eyebrow">See it in action</div><h2>One dashboard for your whole team</h2></div>
+
+  <div class="show2">
+    <div class="txt">
+      <div class="eyebrow">Real-time visibility</div>
+      <h3>A live pulse on your whole team</h3>
+      <p>Every employee’s status the instant it changes — no refreshing, no end-of-day wait.</p>
+      <ul class="bul"><li>Active / idle / offline per person, by department</li><li>Punches, breaks &amp; idle events stream in live</li><li>Managers see only their own team</li></ul>
+    </div>
+    <div class="media"><img src="assets/livepulse.png" alt="PunchLog live monitoring board grouped by department" /></div>
+  </div>
+
+  <div class="show2 rev">
+    <div class="txt">
+      <div class="eyebrow">Decisions, not spreadsheets</div>
+      <h3>Reports that answer payroll questions</h3>
+      <p>Turn raw events into the numbers HR and finance actually ask for — exportable in a click.</p>
+      <ul class="bul"><li>Attendance trends, punctuality &amp; productivity heatmaps</li><li>Effective vs gross hours, breaks &amp; offline time</li><li>One-click CSV export for any payroll system</li></ul>
+    </div>
+    <div class="media"><img src="assets/report.png" alt="PunchLog reports dashboard with attendance trends and CSV export" /></div>
+  </div>
+
+  <div class="show2">
+    <div class="txt">
+      <div class="eyebrow">Audit-grade evidence</div>
+      <h3>Proof of work, when you need it</h3>
+      <p>Periodic screenshots give you a verifiable record — with retention you control and privacy built in.</p>
+      <ul class="bul"><li>Captured only while employees are actively working</li><li>Retention from 7 to 90 days, then auto-deleted</li><li>Thumbnail gallery with a full-size viewer</li></ul>
+    </div>
+    <div class="media"><img src="assets/screenshot.png" alt="PunchLog screenshot gallery with timestamped thumbnails" /></div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 4 — FEATURES ===================== -->
+<section class="page">
+  <span class="page-tag">PunchLog · Complete feature set</span>
+  <div class="sec-head"><div class="eyebrow">Everything in the box</div><h2>Complete feature set</h2></div>
+  <div class="feat">
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><div class="ft">Automatic punch in/out</div><div class="fd">Logs time on sign-on/shutdown; last heartbeat clamps crashed sessions.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><div class="ft">Live monitoring</div><div class="fd">Who’s working, idle or offline right now, by department.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span><div class="ft">Idle &amp; break tracking</div><div class="fd">Idle prompts for a reason; breaks split from paid time.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span><div class="ft">Screenshots</div><div class="fd">Periodic captures with 7–90 day retention and a gallery.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span><div class="ft">Activity logs</div><div class="fd">Filterable timeline of every punch, break and idle event.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><div class="ft">Reports &amp; analytics</div><div class="fd">Trends, punctuality, heatmaps — exportable to CSV.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><rect x="8" y="6" width="8" height="3" rx="0.5"/><line x1="8" y1="13" x2="8.01" y2="13"/><line x1="12" y1="13" x2="12.01" y2="13"/><line x1="16" y1="13" x2="16.01" y2="13"/><line x1="8" y1="17" x2="8.01" y2="17"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="ft">Payroll-grade hours</div><div class="fd">Gross = Effective + Break + Offline, computed server-side.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg></span><div class="ft">Shift &amp; night-shift aware</div><div class="fd">Per-company templates with grace &amp; overtime windows.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-5h6v5"/><line x1="9" y1="7" x2="9.01" y2="7"/><line x1="15" y1="7" x2="15.01" y2="7"/><line x1="9" y1="11" x2="9.01" y2="11"/><line x1="15" y1="11" x2="15.01" y2="11"/></svg></span><div class="ft">Departments &amp; roles</div><div class="fd">Organise teams, assign managers, scope visibility.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><div class="ft">Multi-tenant isolation</div><div class="fd">RLS scopes every record to your company.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M10.7 5c4-.4 8.1.9 11.3 3.8"/><path d="M16.8 11.2a10 10 0 0 1 2.3 1.7"/><path d="M5 13a10 10 0 0 1 5.2-2.8"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span><div class="ft">Offline resilience</div><div class="fd">Events queue to disk and sync with real timestamps.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg></span><div class="ft">Auto-update agent</div><div class="fd">Push a version; devices update themselves — no IT visit.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div class="ft">Unusual-activity detection</div><div class="fd">Flags mouse-jigglers, activity simulators &amp; injected input — idle-evasion can’t fake work.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg></span><div class="ft">Remote log fetch</div><div class="fd">Pull any agent’s diagnostic logs from the panel; it uploads on its next check-in.</div></div>
+    <div class="f"><span class="f-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div class="ft">Smart alerts</div><div class="fd">Missed-punch, agent-offline &amp; long-idle notifications, right in the panel.</div></div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 5 — SECURITY & TRUST ===================== -->
+<section class="page">
+  <span class="page-tag">PunchLog · Security &amp; trust</span>
+  <div class="sec-head"><div class="eyebrow">Security &amp; trust</div><h2>Hardened by design, compliant by default</h2></div>
+  <p style="color:var(--muted); font-size:11pt; margin:-6px 0 20px; max-width:165mm;">Monitoring software only works if employees can’t quietly switch it off — and only sells if you can trust where the data goes. PunchLog is built for both.</p>
+  <div class="sec-grid">
+    <div class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div class="st">6-layer tamper protection</div><div class="sd">Protected install path, registry + scheduled-task persistence, process hardening, a watchdog and single-instance guard.</div></div>
+    <div class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><div class="st">Database-level isolation</div><div class="sd">Row-level security scopes every record to your company. No path lets one tenant read another’s data.</div></div>
+    <div class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20a15.3 15.3 0 0 1 0-20z"/></svg></span><div class="st">Built for Indian compliance</div><div class="sd">Designed around the DPDP Act 2023 — purpose-limited capture, configurable retention, tenant-scoped deletion.</div></div>
+    <div class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div class="st">Encrypted in transit</div><div class="sd">All agent-to-cloud traffic over HTTPS with token auth; screenshots upload to secure object storage.</div></div>
+    <div class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><div class="st">You own your data</div><div class="sd">Set retention per tenant and export everything on demand. Cancel and data is removed on a clear schedule.</div></div>
+    <div class="sc"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg></span><div class="st">Runs as a standard user</div><div class="sd">Never needs admin rights to run, and employees can’t disable it without IT.</div></div>
+  </div>
+
+  <div class="band" style="margin-top:22px;">
+    <h3 style="margin-bottom:6px;">Standard-user requirement</h3>
+    <div class="wd" style="color:#e3d9fb; font-size:10pt;">Like every serious monitoring tool, tamper protection holds when employees run as Standard Windows users (not local admins). We help you set this up during onboarding.</div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 5 — ROADMAP / FUTURE PLANS ===================== -->
+<section class="page">
+  <span class="page-tag">PunchLog · Product roadmap</span>
+  <div class="sec-head"><div class="eyebrow">Built to grow with you</div><h2>One platform, from attendance to payroll</h2></div>
+  <p style="color:var(--muted); font-size:11pt; margin:-6px 0 18px; max-width:165mm;">Start with time &amp; attendance today. Leave and payroll are on the way — built into the same platform, so there’s nothing new to learn and nothing to migrate.</p>
+
+  <div class="rmap">
+    <div class="rm live">
+      <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
+      <div class="rm-card">
+        <div class="rm-top"><h3>Timesheet &amp; Attendance</h3><span class="pill live">● Available now</span></div>
+        <p>Everything in this brochure — the live, in-production module customers run today.</p>
+        <div class="rm-tags"><span class="tag">Auto punch in/out</span><span class="tag">Live monitoring</span><span class="tag">Idle &amp; breaks</span><span class="tag">Screenshots</span><span class="tag">Reports &amp; CSV</span><span class="tag">Payroll-ready hours</span></div>
+      </div>
+    </div>
+
+    <div class="rm soon">
+      <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <div class="rm-card">
+        <div class="rm-top"><h3>Leave Management</h3><span class="pill soon">⚙ In development</span></div>
+        <p>Apply, approve and track leave in the same place your attendance lives — no separate tool, no spreadsheets.</p>
+        <div class="rm-tags"><span class="tag">Apply &amp; approve</span><span class="tag">Leave balances</span><span class="tag">Holiday calendars</span><span class="tag">Synced with attendance</span></div>
+      </div>
+    </div>
+
+    <div class="rm soon">
+      <span class="rm-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></span>
+      <div class="rm-card">
+        <div class="rm-top"><h3>Payroll</h3><span class="pill soon">⚙ In development</span></div>
+        <p>Turn tracked hours and approved leave straight into pay runs, payslips and exports — no re-keying between systems.</p>
+        <div class="rm-tags"><span class="tag">Hours → pay runs</span><span class="tag">Payslips</span><span class="tag">Statutory-ready exports</span><span class="tag">Built on real attendance</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rmap-note">
+    <span class="icon-circle" style="background:rgba(255,255,255,.18);"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+    <div><div class="nt">New modules included as they ship</div><div class="nd">Early customers get the Leave &amp; Payroll modules as they launch — with locked pricing and no migration.</div></div>
+  </div>
+</section>
+
+<!-- ===================== PAGE 6 — PRICING / CTA ===================== -->
+<section class="page">
+  <div class="cta">
+    <div class="eyebrow">Simple, per-employee pricing</div>
+    <h3>Pay only for the people you track</h3>
+    <p>Monthly, quarterly &amp; yearly plans — with bigger discounts the longer you commit. Tell us your team size and we’ll send a tailored quote the same day.</p>
+    <div class="price-row">
+      <span class="chip">No setup fees</span>
+      <span class="chip">Volume discounts</span>
+      <span class="chip">Cancel anytime · export your data</span>
+      <span class="chip">Free 30-day pilot for new teams</span>
+    </div>
+    <div class="contact-box">
+      <a class="btn" href="https://punchlog.space">Book a free demo →</a>
+      <a class="btn ghost" href="mailto:punchlogofficial@gmail.com">punchlogofficial@gmail.com</a>
+    </div>
+  </div>
+
+  <div class="recap">
+    <div class="rc"><div class="rcn">~70%</div><div class="rcl">lower cost than dollar-priced tools</div></div>
+    <div class="rc"><div class="rcn">&lt; 30 min</div><div class="rcl">from sign-up to live tracking</div></div>
+    <div class="rc"><div class="rcn">6-layer</div><div class="rcl">tamper protection on every device</div></div>
+  </div>
+
+  <div style="margin-top:30px; text-align:center;">
+    <div class="eyebrow" style="display:block;">Ready when you are</div>
+    <h2 style="font-size:18pt; margin-top:6px;">See your team’s real attendance — this week.</h2>
+    <p style="color:var(--muted); font-size:11pt; max-width:150mm; margin:10px auto 0;">Set up your company in minutes and roll the agent out to your first team. No credit card to get started — and we’ll help you onboard.</p>
+  </div>
+
+  <div style="margin-top:46px; display:flex; flex-direction:column; align-items:center; gap:12px;">
+    <span style="width:48px; height:48px; border-radius:14px; background:linear-gradient(140deg,#8b5cf6,#5b32c9); display:flex; align-items:center; justify-content:center;"><svg width="30" height="30" viewBox="0 0 36 36" fill="none"><polyline points="6,18 12,18 15,10 18,26 21,10 24,18 30,18" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <div style="font-size:14pt; font-weight:800; letter-spacing:-.02em;">PunchLog</div>
+    <div style="font-size:10pt; color:var(--muted);">Automated attendance &amp; employee monitoring · Built for Indian teams</div>
+  </div>
+
+  <div class="foot">
+    <span><b>PunchLog</b> — Automated attendance &amp; employee monitoring</span>
+    <span>🌐 punchlog.space &nbsp;·&nbsp; ✉ punchlogofficial@gmail.com</span>
+  </div>
+</section>
+
+</body>
+</html>

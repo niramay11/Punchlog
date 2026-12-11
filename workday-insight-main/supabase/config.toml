@@ -1,0 +1,22 @@
+project_id = "wqyivpbsqlamyulboila"
+
+[functions.agent-api]
+verify_jwt = false
+
+[functions.webhook-receiver]
+verify_jwt = false
+
+[functions.check-alerts]
+verify_jwt = false
+
+[functions.download-agent-config]
+verify_jwt = false
+
+[functions.invite-employee]
+verify_jwt = false
+
+[functions.presign-screenshot]
+verify_jwt = false
+
+[functions.list-screenshots]
+verify_jwt = false
