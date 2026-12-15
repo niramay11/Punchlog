@@ -43,3 +43,6 @@ TESTING.md
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+.env*
