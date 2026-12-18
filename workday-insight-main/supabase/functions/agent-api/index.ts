@@ -1219,12 +1219,47 @@
         const endedAt = payload?.event_time ? new Date(payload.event_time) : new Date();
         const startedAt = new Date(endedAt.getTime() - durationMinutes * 60000);
 
+        // The agent sends the chosen reason as text only (custom_reason).
+        // Link it to the company's break type when the text matches a type
+        // name (case/space-insensitive) so reports can group by type.
+        // Purely additive: custom_reason is stored exactly as before, and
+        // free text that matches nothing ("xyz", typed "Other" notes) keeps
+        // break_type_id = null as today. A lookup failure never blocks the
+        // break from being saved. (POSSIBLE_BUGS.md bug #8)
+        let breakTypeId: string | null = payload?.break_type_id ?? null;
+        const reasonText =
+          typeof payload?.custom_reason === "string" ? payload.custom_reason.trim().toLowerCase() : "";
+        if (!breakTypeId && reasonText) {
+          try {
+            const { data: prof } = await supabase
+              .from("profiles")
+              .select("company_id")
+              .eq("user_id", user_id)
+              .maybeSingle();
+            // No company → don't guess (could match another tenant's type).
+            const { data: types } = prof?.company_id
+              ? await supabase
+                  .from("break_types")
+                  .select("id, name")
+                  .eq("is_active", true)
+                  .eq("company_id", prof.company_id)
+              : { data: [] };
+            const match = (types ?? []).find(
+              (t: { id: string; name: string | null }) =>
+                (t.name ?? "").trim().toLowerCase() === reasonText,
+            );
+            if (match) breakTypeId = match.id;
+          } catch (e) {
+            console.error("break type match failed (break still saved):", e);
+          }
+        }
+
         const { data: breakLog, error } = await supabase
           .from("break_logs")
           .insert({
             user_id,
             attendance_id: attendanceId,
-            break_type_id: payload?.break_type_id ?? null,
+            break_type_id: breakTypeId,
             custom_reason: payload?.custom_reason ?? null,
             started_at: startedAt.toISOString(),
             ended_at: endedAt.toISOString(),

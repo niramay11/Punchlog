@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 import config
-from services.retry_queue import RetryQueue
+from services.retry_queue import RetryQueue, SENT, RETRY, DROP
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +23,19 @@ logger = logging.getLogger(__name__)
 # (data-preserving actions — heartbeats and status checks are excluded
 # since they're ephemeral and re-sent frequently)
 RETRYABLE_ACTIONS = {"idle_start", "idle_end", "log_break"}
+
+# HTTP statuses that mean "this request itself is invalid" — sending the
+# exact same payload again can never succeed, so the retry queue drops it.
+# Everything else (5xx, 429, 401/403 during a key rotation, etc.) is kept
+# and retried, which is the conservative choice.
+TERMINAL_HTTP_CODES = {400, 404, 409, 422}
+
+# Result kinds from _send()
+_OK = "ok"
+_NETWORK = "network"        # no response at all (offline, DNS, timeout)
+_HTTP_RETRY = "http_retry"  # server answered with a retryable error
+_HTTP_TERMINAL = "http_terminal"
+_API_ERROR = "api_error"    # 200 but success=false
 
 
 class SupabaseService:
@@ -108,7 +121,44 @@ class SupabaseService:
         """Call the agent-api edge function.
         If the call fails due to a network error, the action is queued for retry
         (only for data-preserving actions listed in RETRYABLE_ACTIONS).
+
+        Ordering guard: if older idle/break events are still waiting in the
+        retry queue, a new one is queued BEHIND them instead of being sent
+        directly. Otherwise an idle_end could reach the server before its
+        own idle_start and get paired with an old orphan idle event — the
+        fake 5h+ break bug. The queued copy carries event_time, so the
+        server still records the real time; nothing is lost, it just
+        arrives in the right order.
         """
+        if (
+            not _is_retry
+            and action in RETRYABLE_ACTIONS
+            and self._retry_queue.size() > 0
+        ):
+            logger.info(
+                f"{action}: earlier events still queued — queuing behind them to keep order"
+            )
+            self._retry_queue.add(action, data or {})
+            self._retry_queue.kick()
+            return None
+
+        kind, result = self._send(action, data, timeout)
+        if kind == _NETWORK and not _is_retry and action in RETRYABLE_ACTIONS:
+            # Queue retryable actions on network failure (only if not already a retry)
+            self._retry_queue.add(action, data or {})
+        return result if kind == _OK else None
+
+    def _call_api_from_queue(self, action: str, data: dict) -> str:
+        """Used by the retry queue: same request, but reports SENT/RETRY/DROP."""
+        kind, _ = self._send(action, data, 15)
+        if kind == _OK:
+            return SENT
+        if kind == _HTTP_TERMINAL:
+            return DROP
+        return RETRY
+
+    def _send(self, action: str, data: Optional[dict], timeout: int):
+        """Do one HTTP request. Returns (kind, result) — see _OK/_NETWORK/..."""
         payload = {
             "action": action,
             "user_id": self._user_id,
@@ -143,10 +193,10 @@ class SupabaseService:
                     # `if result is not None` guards, and `{}.get(k)` still
                     # returns None for callers that need a specific field.
                     data = result.get("data")
-                    return data if data is not None else {}
+                    return _OK, (data if data is not None else {})
                 else:
                     logger.error(f"API error ({action}): {result.get('error')}")
-                    return None
+                    return _API_ERROR, None
         except urllib.error.HTTPError as e:
             error_body = e.read().decode("utf-8") if e.fp else str(e)
             logger.error(f"API HTTP error ({action}): {e.code} - {error_body}")
@@ -167,18 +217,16 @@ class SupabaseService:
                     self._on_session_lost()
                 except Exception as cb_err:
                     logger.error(f"on_session_lost callback failed: {cb_err}")
-            return None
+            kind = _HTTP_TERMINAL if e.code in TERMINAL_HTTP_CODES else _HTTP_RETRY
+            return kind, None
         except Exception as e:
             logger.error(f"API call failed ({action}): {e}")
-            # Queue retryable actions on network failure (only if not already a retry)
-            if not _is_retry and action in RETRYABLE_ACTIONS:
-                self._retry_queue.add(action, data or {})
-            return None
+            return _NETWORK, None
 
     def start_retry_processor(self):
         """Start background thread that retries queued API calls when network returns."""
         self._retry_queue.start_background(
-            api_caller=lambda action, data: self._call_api(action, data, _is_retry=True),
+            api_caller=self._call_api_from_queue,
             interval_seconds=60,
         )
 

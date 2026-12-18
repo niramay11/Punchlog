@@ -360,6 +360,31 @@ from ui.tray_icon import TrayIcon
 from ui.update_dialog import UpdateRequiredDialog
 from ui.warning_toast import WarningToast
 
+class _OffsetFormatter(logging.Formatter):
+    """Local time + the PC's UTC offset, e.g. '2026-06-05 01:00:00,123 +05:30'.
+
+    PCs run in different timezones (one employee's PC was on EDT while the
+    DB/admin panel are IST), which made logs hard to match against the DB.
+    We deliberately keep LOCAL time at the start of each line: the
+    "Fetch logs" date filter (command_handler._read_date_range) reads the
+    leading 'YYYY-MM-DD' and expects lines in chronological order. Switching
+    to UTC would shift night-shift lines to the wrong day and break that
+    ordering on the upgrade day. Appending the offset gives the exact UTC
+    moment with none of that risk.
+    """
+
+    def formatTime(self, record, datefmt=None):
+        base = super().formatTime(record, datefmt)  # 'YYYY-MM-DD HH:MM:SS,mmm'
+        try:
+            off = datetime.fromtimestamp(record.created).astimezone().utcoffset()
+            mins = int(off.total_seconds() // 60) if off is not None else 0
+            sign = "+" if mins >= 0 else "-"
+            mins = abs(mins)
+            return f"{base} {sign}{mins // 60:02d}:{mins % 60:02d}"
+        except Exception:
+            return base
+
+
 # Setup logging
 os.makedirs(os.path.join(agent_dir, config.LOG_DIR), exist_ok=True)
 logging.basicConfig(
@@ -373,6 +398,8 @@ logging.basicConfig(
         logging.StreamHandler(),
     ],
 )
+for _h in logging.getLogger().handlers:
+    _h.setFormatter(_OffsetFormatter("%(asctime)s [%(levelname)s] %(name)s: %(message)s"))
 logger = logging.getLogger("TimeTrackAgent")
 
 
