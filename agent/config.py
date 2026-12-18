@@ -196,7 +196,7 @@ ACTIVITY_CHECK_INTERVAL_SECONDS = 1
 # Agent version (semver: major.minor.patch).
 # Server returns `latest_agent_version` and `min_supported_agent_version` in
 # get_config. If AGENT_VERSION < min_supported_agent_version → force-update modal.
-AGENT_VERSION = "1.2.5"
+AGENT_VERSION = "1.2.6"
 
 # App name (used in registry, services, etc.)
 APP_NAME = "TimeTrackAgent"
